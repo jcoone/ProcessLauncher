@@ -1,0 +1,57 @@
+[
+  {
+    "Group": "Editors",
+    "Name": "Notepad",
+    "Command": "notepad.exe",
+    "Arguments": "",
+    "HasUI": true,
+    "WaitForExit": false,
+    "StopOnFailure": false,
+    "DelayAfterSeconds": 0,
+    "WorkingDirectory": ""
+  },
+  {
+    "Group": "Editors",
+    "Name": "Calculator",
+    "Command": "calc.exe",
+    "Arguments": "",
+    "HasUI": true,
+    "WaitForExit": false,
+    "StopOnFailure": false,
+    "DelayAfterSeconds": 0,
+    "WorkingDirectory": ""
+  },
+  {
+    "Group": "Scripts",
+    "Name": "Dir Listing",
+    "Command": "cmd.exe",
+    "Arguments": "/c dir C:\\",
+    "HasUI": false,
+    "WaitForExit": true,
+    "StopOnFailure": true,
+    "DelayAfterSeconds": 1,
+    "WorkingDirectory": "C:\\"
+  },
+  {
+    "Group": "Scripts",
+    "Name": "Ping Google",
+    "Command": "cmd.exe",
+    "Arguments": "/c ping -n 4 google.com",
+    "HasUI": false,
+    "WaitForExit": true,
+    "StopOnFailure": false,
+    "DelayAfterSeconds": 2,
+    "WorkingDirectory": ""
+  },
+  {
+    "Group": "Scripts",
+    "Name": "System Info",
+    "Command": "cmd.exe",
+    "Arguments": "/c systeminfo",
+    "HasUI": false,
+    "WaitForExit": true,
+    "StopOnFailure": true,
+    "DelayAfterSeconds": 0,
+    "WorkingDirectory": ""
+  }
+]
