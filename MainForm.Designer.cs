@@ -34,6 +34,7 @@ namespace ProcessLauncher
             btnRunAll         = new Button();
             btnReload         = new Button();
             btnOpenConfig     = new Button();
+            btnSaveConfig     = new Button();
             btnKill           = new Button();
             btnClearOutput    = new Button();
             btnOpenLog        = new Button();
@@ -93,6 +94,7 @@ namespace ProcessLauncher
             StyleButton(btnRunAll,     "▶▶ Run All",     Color.FromArgb(0, 100, 100));
             StyleButton(btnReload,     "↻  Reload",      Color.FromArgb(50, 90, 150));
             StyleButton(btnOpenConfig, "✎  Edit Config", Color.FromArgb(80, 80, 80));
+            StyleButton(btnSaveConfig, "💾  Save",        Color.FromArgb(60, 110, 40));
 
             chkWaitForExit.Text      = "Wait for exit";
             chkWaitForExit.ForeColor = Color.White;
@@ -118,6 +120,7 @@ namespace ProcessLauncher
             cmdToolbar.Padding   = new Padding(4, 4, 4, 0);
             cmdToolbar.Controls.Add(lblSequenceStatus);
             cmdToolbar.Controls.Add(chkWaitForExit);
+            cmdToolbar.Controls.Add(btnSaveConfig);
             cmdToolbar.Controls.Add(btnOpenConfig);
             cmdToolbar.Controls.Add(btnReload);
             cmdToolbar.Controls.Add(btnRunAll);
@@ -126,6 +129,7 @@ namespace ProcessLauncher
             btnRunAll.Dock     = DockStyle.Left;
             btnReload.Dock     = DockStyle.Left;
             btnOpenConfig.Dock = DockStyle.Left;
+            btnSaveConfig.Dock = DockStyle.Left;
 
             cmdGroupBox.Controls.Add(lvCommands);
             cmdGroupBox.Controls.Add(cmdToolbar);
@@ -223,6 +227,7 @@ namespace ProcessLauncher
             btnKill.Click        += btnKill_Click;
             btnReload.Click      += btnReload_Click;
             btnOpenConfig.Click  += btnOpenConfig_Click;
+            btnSaveConfig.Click  += btnSaveConfig_Click;
             btnClearOutput.Click += btnClearOutput_Click;
             btnOpenLog.Click     += btnOpenLog_Click;
             btnSendLog.Click     += btnSendLog_Click;
@@ -251,6 +256,7 @@ namespace ProcessLauncher
         private Button      btnRunAll;
         private Button      btnReload;
         private Button      btnOpenConfig;
+        private Button      btnSaveConfig;
         private Button      btnKill;
         private Button      btnClearOutput;
         private Button      btnOpenLog;

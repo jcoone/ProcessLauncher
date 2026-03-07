@@ -326,6 +326,7 @@ namespace ProcessLauncher
             btnLaunch.Enabled      = !running;
             btnReload.Enabled      = !running;
             btnOpenConfig.Enabled  = !running;
+            btnSaveConfig.Enabled  = !running;
             chkWaitForExit.Enabled = !running;
             btnSendLog.Enabled     = !running && EmailIsConfigured() && _lastSequenceRun != null;
 
@@ -534,7 +535,12 @@ namespace ProcessLauncher
             SyncCommandsFromList();
         }
 
-        private void lvCommands_MouseUp(object sender, MouseEventArgs e) => _dragFromIndex = -1;
+        private void lvCommands_MouseUp(object sender, MouseEventArgs e)
+        {
+            bool wasDragging = _dragFromIndex >= 0;
+            _dragFromIndex = -1;
+            if (wasDragging) SaveConfig();
+        }
 
         // ══════════════════════════════════════════════════════════════════
         //  MISC UI HANDLERS
@@ -586,6 +592,23 @@ namespace ProcessLauncher
                 $"[{DateTime.Now:yyyy-MM-dd HH:mm:ss}] {message}{Environment.NewLine}"); }
             catch { /* best effort */ }
         }
+
+        private void SaveConfig()
+        {
+            try
+            {
+                SyncCommandsFromList();
+                File.WriteAllText(_configPath, JsonSerializer.Serialize(_appConfig, _jsonOpts));
+                LogMessage("Config saved.");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Failed to save config:\n{ex.Message}", "Save Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+
+        private void btnSaveConfig_Click(object sender, EventArgs e) => SaveConfig();
 
         private void btnReload_Click(object sender, EventArgs e)
         {
