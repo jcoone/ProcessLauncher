@@ -8,7 +8,6 @@ namespace ProcessLauncher
         [STAThread]
         static void Main()
         {
-            //Claude created this!!!
             ApplicationConfiguration.Initialize();
             Application.Run(new MainForm());
         }

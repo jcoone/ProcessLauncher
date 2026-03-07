@@ -27,38 +27,40 @@ namespace ProcessLauncher
             var runToolbar     = new Panel();
             var outToolbar     = new Panel();
 
-            lvCommands     = new ListView();
-            lvRunning      = new ListView();
-            rtbOutput      = new RichTextBox();
-            btnLaunch      = new Button();
-            btnRunAll      = new Button();
-            btnReload      = new Button();
-            btnOpenConfig  = new Button();
-            btnKill        = new Button();
-            btnClearOutput = new Button();
-            btnOpenLog     = new Button();
+            lvCommands        = new ListView();
+            lvRunning         = new ListView();
+            rtbOutput         = new RichTextBox();
+            btnLaunch         = new Button();
+            btnRunAll         = new Button();
+            btnReload         = new Button();
+            btnOpenConfig     = new Button();
+            btnKill           = new Button();
+            btnClearOutput    = new Button();
+            btnOpenLog        = new Button();
+            btnSendLog        = new Button();
             chkWaitForExit    = new CheckBox();
             lblSequenceStatus = new Label();
+            lblEmailStatus    = new Label();
 
             // ── Form ──────────────────────────────────────────────────────
             Text          = "Process Launcher";
-            Size          = new Size(1200, 780);
-            MinimumSize   = new Size(900, 580);
+            Size          = new Size(1200, 800);
+            MinimumSize   = new Size(900, 600);
             StartPosition = FormStartPosition.CenterScreen;
             BackColor     = Color.FromArgb(30, 30, 30);
             Font          = new Font("Segoe UI", 9f);
 
-            // ── Outer split (top | bottom output) ────────────────────────
-            mainSplit.Dock              = DockStyle.Fill;
-            mainSplit.Orientation       = Orientation.Horizontal;
-            mainSplit.SplitterDistance  = 360;
-            mainSplit.BackColor         = Color.FromArgb(60, 60, 60);
+            // ── Outer split ───────────────────────────────────────────────
+            mainSplit.Dock             = DockStyle.Fill;
+            mainSplit.Orientation      = Orientation.Horizontal;
+            mainSplit.SplitterDistance = 370;
+            mainSplit.BackColor        = Color.FromArgb(60, 60, 60);
 
-            // ── Inner split (commands | running) ─────────────────────────
-            leftSplit.Dock              = DockStyle.Fill;
-            leftSplit.Orientation       = Orientation.Vertical;
-            leftSplit.SplitterDistance  = 640;
-            leftSplit.BackColor         = Color.FromArgb(60, 60, 60);
+            // ── Inner split ───────────────────────────────────────────────
+            leftSplit.Dock             = DockStyle.Fill;
+            leftSplit.Orientation      = Orientation.Vertical;
+            leftSplit.SplitterDistance = 640;
+            leftSplit.BackColor        = Color.FromArgb(60, 60, 60);
 
             // ══ Commands group ════════════════════════════════════════════
             cmdGroupBox.Text      = "Commands  (drag rows to reorder)";
@@ -74,20 +76,19 @@ namespace ProcessLauncher
             lvCommands.BackColor     = Color.FromArgb(28, 28, 28);
             lvCommands.ForeColor     = Color.White;
             lvCommands.BorderStyle   = BorderStyle.None;
-            lvCommands.Columns.Add("Name",           180);
-            lvCommands.Columns.Add("Command",         170);
-            lvCommands.Columns.Add("Arguments",       150);
-            lvCommands.Columns.Add("Has UI",           60);
-            lvCommands.Columns.Add("Wait",             50);
-            lvCommands.Columns.Add("Stop on fail",     90);
-            lvCommands.Columns.Add("Delay",            50);
-            lvCommands.MouseDoubleClick      += lvCommands_MouseDoubleClick;
-            lvCommands.SelectedIndexChanged  += lvCommands_SelectedIndexChanged;
-            lvCommands.MouseDown             += lvCommands_MouseDown;
-            lvCommands.MouseMove             += lvCommands_MouseMove;
-            lvCommands.MouseUp               += lvCommands_MouseUp;
+            lvCommands.Columns.Add("Name",          180);
+            lvCommands.Columns.Add("Command",        170);
+            lvCommands.Columns.Add("Arguments",      150);
+            lvCommands.Columns.Add("Has UI",          60);
+            lvCommands.Columns.Add("Wait",            50);
+            lvCommands.Columns.Add("Stop on fail",    90);
+            lvCommands.Columns.Add("Delay",           50);
+            lvCommands.MouseDoubleClick     += lvCommands_MouseDoubleClick;
+            lvCommands.SelectedIndexChanged += lvCommands_SelectedIndexChanged;
+            lvCommands.MouseDown            += lvCommands_MouseDown;
+            lvCommands.MouseMove            += lvCommands_MouseMove;
+            lvCommands.MouseUp              += lvCommands_MouseUp;
 
-            // Buttons
             StyleButton(btnLaunch,     "▶  Launch",      Color.FromArgb(0, 120, 60));
             StyleButton(btnRunAll,     "▶▶ Run All",     Color.FromArgb(0, 100, 100));
             StyleButton(btnReload,     "↻  Reload",      Color.FromArgb(50, 90, 150));
@@ -115,8 +116,7 @@ namespace ProcessLauncher
             cmdToolbar.Height    = 38;
             cmdToolbar.BackColor = Color.FromArgb(40, 40, 40);
             cmdToolbar.Padding   = new Padding(4, 4, 4, 0);
-            // Left-docked controls are laid out left-to-right in reverse add order
-            cmdToolbar.Controls.Add(lblSequenceStatus); // Fill — add first so it's clipped by Left items
+            cmdToolbar.Controls.Add(lblSequenceStatus);
             cmdToolbar.Controls.Add(chkWaitForExit);
             cmdToolbar.Controls.Add(btnOpenConfig);
             cmdToolbar.Controls.Add(btnReload);
@@ -184,15 +184,30 @@ namespace ProcessLauncher
 
             StyleButton(btnClearOutput, "⌫  Clear",    Color.FromArgb(80, 80, 80));
             StyleButton(btnOpenLog,     "📄  Open Log", Color.FromArgb(50, 90, 150));
+            StyleButton(btnSendLog,     "✉  Send Log", Color.FromArgb(80, 50, 120));
+            btnSendLog.Enabled = false;
+
+            // Email status label — sits in the middle of the output toolbar
+            lblEmailStatus.Dock      = DockStyle.Fill;
+            lblEmailStatus.ForeColor = Color.Gray;
+            lblEmailStatus.BackColor = Color.FromArgb(40, 40, 40);
+            lblEmailStatus.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            lblEmailStatus.Font      = new Font("Segoe UI", 8.5f, System.Drawing.FontStyle.Italic);
+            lblEmailStatus.Padding   = new Padding(10, 0, 0, 0);
+            lblEmailStatus.Text      = "✉  Email not configured";
 
             outToolbar.Dock      = DockStyle.Bottom;
             outToolbar.Height    = 38;
             outToolbar.BackColor = Color.FromArgb(40, 40, 40);
             outToolbar.Padding   = new Padding(4, 4, 4, 0);
+            // Add Fill label first, then Left-docked buttons
+            outToolbar.Controls.Add(lblEmailStatus);
+            outToolbar.Controls.Add(btnSendLog);
             outToolbar.Controls.Add(btnOpenLog);
             outToolbar.Controls.Add(btnClearOutput);
             btnClearOutput.Dock = DockStyle.Left;
             btnOpenLog.Dock     = DockStyle.Left;
+            btnSendLog.Dock     = DockStyle.Left;
 
             outputGroupBox.Controls.Add(rtbOutput);
             outputGroupBox.Controls.Add(outToolbar);
@@ -210,6 +225,7 @@ namespace ProcessLauncher
             btnOpenConfig.Click  += btnOpenConfig_Click;
             btnClearOutput.Click += btnClearOutput_Click;
             btnOpenLog.Click     += btnOpenLog_Click;
+            btnSendLog.Click     += btnSendLog_Click;
         }
 
         private static void StyleButton(Button btn, string text, Color backColor)
@@ -238,7 +254,9 @@ namespace ProcessLauncher
         private Button      btnKill;
         private Button      btnClearOutput;
         private Button      btnOpenLog;
+        private Button      btnSendLog;
         private CheckBox    chkWaitForExit;
         private Label       lblSequenceStatus;
+        private Label       lblEmailStatus;
     }
 }

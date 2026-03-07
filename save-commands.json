@@ -1,0 +1,167 @@
+[
+  {
+    "Name": "SDPHOST Flash File",
+    "Group": "Board Config",
+    "Command": "C:\\temp\\sdphost.exe",
+    "Arguments": "-u 0x1fc9,0x0145 -- write-file 0x20205800 C:\\temp\\sdphost.exe\\ivt_flashloader.bin",
+    "HasUI": false,
+    "WorkingDirectory": "",
+    "WaitForExit": true,
+    "StopOnFailure": true,
+    "DelayAfterSeconds": 5
+  },
+  {
+    "Name": "SDPHOST Jump Address",
+    "Group": "Board Config",
+    "Command": "C:\\temp\\sdphost.exe",
+    "Arguments": " -u 0x1fc9,0x0145 -- jump-address 0x20205800",
+    "HasUI": false,
+    "WorkingDirectory": "c:\\temp",
+    "WaitForExit": true,
+    "StopOnFailure": true,
+    "DelayAfterSeconds": 5
+  },
+  {
+    "Name": "BLHOST step 1",
+    "Group": "Board Config",
+    "Command": "C:\\temp\\blhost.exe",
+    "Arguments": "-t 5242000 -u 0x15A2,0x0073 -j -- fill-memory 538976256 4 3221226503 word",
+    "HasUI": false,
+    "WorkingDirectory": "c:\\temp",
+    "WaitForExit": true,
+    "StopOnFailure": true,
+    "DelayAfterSeconds": 5
+  },
+  {
+    "Name": "BLHOST step 2",
+    "Group": "Board Config",
+    "Command": "C:\\temp\\blhost.exe",
+    "Arguments": "-t 5242000 -u 0x15A2,0x0073 -j -- fill-memory 538976260 4 0 word",
+    "HasUI": false,
+    "WorkingDirectory": "c:\\temp",
+    "WaitForExit": true,
+    "StopOnFailure": true,
+    "DelayAfterSeconds": 5
+  },
+  {
+    "Name": "BLHOST step 2",
+    "Group": "Board Config",
+    "Command": "C:\\temp\\blhost.exe",
+    "Arguments": "-t 50000 -u 0x15A2,0x0073 -j -- configure-memory 9 538976256",
+    "HasUI": false,
+    "WorkingDirectory": "c:\\temp",
+    "WaitForExit": true,
+    "StopOnFailure": true,
+    "DelayAfterSeconds": 5
+  },
+  {
+    "Name": "BLHOST step 3",
+    "Group": "Board Config",
+    "Command": "C:\\temp\\blhost.exe",
+    "Arguments": "-u 0x15A2,0x0073 -t 2048000 -- flash-erase-all 9",
+    "HasUI": false,
+    "WorkingDirectory": "c:\\temp",
+    "WaitForExit": true,
+    "StopOnFailure": true,
+    "DelayAfterSeconds": 5
+  },
+  {
+    "Name": "BLHOST step 4",
+    "Group": "Board Config",
+    "Command": "C:\\temp\\blhost.exe",
+    "Arguments": "-u 0x15A2,0x0073 -t 2048000 -- write-memory 0x60000000 C:\\temp\\onyScanBase_B0103R_03032025.tlimg",
+    "HasUI": false,
+    "WorkingDirectory": "c:\\temp",
+    "WaitForExit": true,
+    "StopOnFailure": true,
+    "DelayAfterSeconds": 5
+  },
+  {
+    "Name": "BLHOST step 5",
+    "Group": "Board Config",
+    "Command": "C:\\temp\\blhost.exe",
+    "Arguments": "-t 50000 -u 0x15A2,0x0073 -- efuse-program-once 0x6 00000010",
+    "HasUI": false,
+    "WorkingDirectory": "c:\\temp",
+    "WaitForExit": true,
+    "StopOnFailure": true,
+    "DelayAfterSeconds": 5
+  },
+  {
+    "Name": "BLHOST step 6",
+    "Group": "Board Config",
+    "Command": "C:\\temp\\blhost.exe",
+    "Arguments": "-t 50000 -u 0x15A2,0x0073 -- reset",
+    "HasUI": false,
+    "WorkingDirectory": "c:\\temp",
+    "WaitForExit": true,
+    "StopOnFailure": true,
+    "DelayAfterSeconds": 5
+  },
+  {
+    "Name": "RPIBoot",
+    "Group": "Pi Config",
+    "Command": "C:\\Program Files (x86)\\Raspberry Pi\\rpiboot.exe",
+    "Arguments": "",
+    "HasUI": false,
+    "WorkingDirectory": "C:\\Program Files (x86)\\Raspberry Pi\\",
+    "WaitForExit": true,
+    "StopOnFailure": true,
+    "DelayAfterSeconds": 5
+  },
+  {
+    "Name": "RPImager",
+    "Group": "Pi Config",
+    "Command": "C:\\Program Files\\Raspberry Pi Ltd\\Imager\\rpi-imager.exe",
+    "Arguments": "",
+    "HasUI": true,
+    "WorkingDirectory": "C:\\Program Files\\Raspberry Pi Ltd\\Imager\\",
+    "WaitForExit": true,
+    "StopOnFailure": true,
+    "DelayAfterSeconds": 5
+  },
+  {
+    "Name": "Calculator",
+    "Group": "Editors",
+    "Command": "calc.exe",
+    "Arguments": "",
+    "HasUI": true,
+    "WorkingDirectory": "",
+    "WaitForExit": true,
+    "StopOnFailure": true,
+    "DelayAfterSeconds": 5
+  },
+  {
+    "Name": "Dir Listing",
+    "Group": "Scripts",
+    "Command": "cmd.exe",
+    "Arguments": "/c dir C:\\",
+    "HasUI": false,
+    "WorkingDirectory": "C:\\",
+    "WaitForExit": true,
+    "StopOnFailure": true,
+    "DelayAfterSeconds": 5
+  },
+  {
+    "Name": "Ping Google",
+    "Group": "Scripts",
+    "Command": "cmd.exe",
+    "Arguments": "/c ping -n 4 google.com",
+    "HasUI": false,
+    "WorkingDirectory": "",
+    "WaitForExit": true,
+    "StopOnFailure": true,
+    "DelayAfterSeconds": 5
+  },
+  {
+    "Name": "System Info",
+    "Group": "Scripts",
+    "Command": "cmd.exe",
+    "Arguments": "/c systeminfo",
+    "HasUI": false,
+    "WorkingDirectory": "",
+    "WaitForExit": true,
+    "StopOnFailure": true,
+    "DelayAfterSeconds": 2
+  }
+]
