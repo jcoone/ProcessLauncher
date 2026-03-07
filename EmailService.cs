@@ -1,11 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Net;
-using System.Net.Mail;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Threading.Tasks;
+using MailKit.Net.Smtp;
+using MailKit.Security;
+using MimeKit;
 
 namespace ProcessLauncher
 {
@@ -134,31 +135,32 @@ namespace ProcessLauncher
                 sb.AppendLine("=== Plain Text Log ===");
                 sb.Append(plainLog);
 
-                using var message = new MailMessage();
-                message.From = new MailAddress(
-                    !string.IsNullOrWhiteSpace(cfg.FromAddress) ? cfg.FromAddress : cfg.Username);
-                message.To.Add(cfg.ToAddress);
+                string fromAddr = !string.IsNullOrWhiteSpace(cfg.FromAddress) ? cfg.FromAddress : cfg.Username;
+
+                var message = new MimeMessage();
+                message.From.Add(MailboxAddress.Parse(fromAddr));
+                message.To.Add(MailboxAddress.Parse(cfg.ToAddress));
                 if (!string.IsNullOrWhiteSpace(cfg.CcAddress))
-                    message.CC.Add(cfg.CcAddress);
-                message.Subject    = subject;
-                message.IsBodyHtml = false;
-                message.Body       = sb.ToString();
+                    message.Cc.Add(MailboxAddress.Parse(cfg.CcAddress));
+                message.Subject = subject;
+
+                var builder = new BodyBuilder { TextBody = sb.ToString() };
 
                 // Attachment 1 — plain text log
-                message.Attachments.Add(new Attachment(logPath));
+                builder.Attachments.Add(logPath);
 
-                // Attachment 2 — structured JSON log (stream from memory to avoid file lock issues)
-                var jsonStream = new MemoryStream(System.Text.Encoding.UTF8.GetBytes(jsonLog));
-                message.Attachments.Add(new Attachment(jsonStream, "launcher.json", "application/json"));
+                // Attachment 2 — structured JSON log
+                builder.Attachments.Add("launcher.json",
+                    System.Text.Encoding.UTF8.GetBytes(jsonLog),
+                    ContentType.Parse("application/json"));
 
-                using var smtp = new SmtpClient(cfg.SmtpHost, cfg.SmtpPort)
-                {
-                    EnableSsl      = cfg.UseSsl,
-                    Credentials    = new NetworkCredential(cfg.Username, cfg.Password),
-                    DeliveryMethod = SmtpDeliveryMethod.Network
-                };
+                message.Body = builder.ToMessageBody();
 
-                await smtp.SendMailAsync(message);
+                using var smtp = new SmtpClient();
+                await smtp.ConnectAsync(cfg.SmtpHost, cfg.SmtpPort, SecureSocketOptions.StartTls);
+                await smtp.AuthenticateAsync(cfg.Username, cfg.Password);
+                await smtp.SendAsync(message);
+                await smtp.DisconnectAsync(quit: true);
                 return null; // success
             }
             catch (Exception ex)

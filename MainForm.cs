@@ -487,6 +487,8 @@ namespace ProcessLauncher
             btnSendLog.Enabled = false;
             btnSendLog.Text    = "⏳ Sending...";
             AppendOutput("Email", $"Sending log to {_appConfig.Email.ToAddress}…", false);
+            AppendOutput("Email", $"from to {_appConfig.Email.FromAddress}…", false);
+            //AppendOutput("Email", $"password to {_appConfig.Email.Password}…", false);
 
             string? error = await EmailService.SendLogAsync(_appConfig.Email, _logPath, _lastSequenceRun);
 
